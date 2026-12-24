@@ -385,7 +385,7 @@ el.innerHTML='<svg class="orb-lines"></svg><div class="orb-hub"><b>GALAXY<br>PRI
 const nodes=[...el.querySelectorAll(".orb-node")],svg=el.querySelector(".orb-lines");
 const lines=nodes.map(()=>{const l=document.createElementNS("http://www.w3.org/2000/svg","line");svg.appendChild(l);return l});
 let ang=0,paused=false;
-el.onmouseenter=()=>{paused=true};el.onmouseleave=()=>{paused=false};
+/* orbit keeps rotating on hover (Ali, 2026-12-24) */
 function frame(){
 if(!document.body.contains(el))return;
 const W=el.clientWidth,H=el.clientHeight,cx=W/2,cy=H/2,rx=W*.38,ry=H*.3;
