@@ -339,6 +339,7 @@ about:()=>`<section><div class="wrap two"><div><h1 style="font-size:clamp(2.2rem
 <section class="alt"><div class="wrap"><h2>Our mission and approach</h2>
 <div class="duo"><div class="card"><h3>Our mission</h3><p>Take the back-office work off contractors so they can win more work and run leaner.</p></div>
 <div class="card"><h3>Our approach</h3><p>Every brand has its own dedicated team, with clear scope, fast turnaround and affordable, flexible service.</p></div></div></div></section>
+<section class="team-sec"><div class="wrap"><div class="team-head"><span class="team-badge">Our Team</span><h2>Meet the Team Behind Every Takeoff</h2><p class="lead">A cross-functional team across estimating, project management, client relations and growth &mdash; working one project at a time.</p></div><div class="team-grid"><div class="team-card"><div class="team-ava">AH</div><h3>A. Hassan</h3><div class="team-role">Director</div><div class="team-dept">Business Development &amp; Marketing</div><p class="team-line">Leading business development, all-trade specifications and marketing across the group.</p><span class="team-pill"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>USA &amp; Canada</span></div><div class="team-card"><div class="team-ava">MR</div><h3>Michael Reed</h3><div class="team-role">Project Manager</div><div class="team-dept">Project Delivery</div><p class="team-line">Keeping every project on scope, on schedule and on budget.</p><span class="team-pill"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>USA &amp; Canada</span></div><div class="team-card"><div class="team-ava">JW</div><h3>James Walker</h3><div class="team-role">USA Estimator</div><div class="team-dept">All Trades</div><p class="team-line">Detailed quantity takeoffs and cost estimates for U.S. projects across every trade.</p><span class="team-pill"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>United States</span></div><div class="team-card"><div class="team-ava">SM</div><h3>Sarah Mitchell</h3><div class="team-role">Canada Estimator</div><div class="team-dept">All Trades</div><p class="team-line">Accurate takeoffs and estimates built for Canadian projects and pricing.</p><span class="team-pill"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Canada</span></div><div class="team-card"><div class="team-ava">RH</div><h3>Robert Hayes</h3><div class="team-role">GC Estimator</div><div class="team-dept">General Contracting</div><p class="team-line">Complete GC bid packages for projects across the USA and Canada.</p><span class="team-pill"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>USA &amp; Canada</span></div><div class="team-card"><div class="team-ava">EB</div><h3>Emily Brooks</h3><div class="team-role">Operations / Client Relations</div><div class="team-dept">Client Support</div><p class="team-line">Your first point of contact &mdash; clear updates from kickoff to delivery.</p><span class="team-pill"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Client Relations</span></div></div></div></section>
 <section><div class="wrap"><h2>Who we are</h2>
 <p class="lead">Galaxy Prime Group LLC is a group of specialist service brands built for contractors and trades businesses across the USA and Canada. Each brand has its own dedicated team, so you get real expertise from one group instead of managing several vendors.</p>
 <div class="cards">${["estimating",...others].map(k=>card(k)).join("")}</div></div></section>
@@ -965,6 +966,25 @@ new MutationObserver(function(){ init(document); }).observe(document.getElementB
 .brand-logo .ge-mark-crop{height:230px;animation:gpgFloat 5.5s ease-in-out infinite;filter:drop-shadow(0 16px 22px rgba(11,27,58,.25))}
 .ge-core{flex-direction:column;gap:10px}
 .ge-core .ge-mark-crop{width:90%}
+</style>
+<style id="gpg-team-css">
+/* Our Team section (About page) */
+.team-sec{background:#fff}
+.team-head{text-align:center;max-width:760px;margin:0 auto 44px}
+.team-badge{display:inline-block;border:1.5px solid #0B1B3A;color:#0B1B3A;border-radius:999px;padding:7px 22px;font-weight:600;font-size:.95rem;margin-bottom:18px;background:#fff}
+.team-head h2{text-align:center;margin:0 0 14px}
+.team-head .lead{margin:0 auto}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.team-card{background:#fff;border:1px solid #e9e6da;border-top:4px solid #C9A227;border-radius:18px;padding:36px 26px 30px;text-align:center;box-shadow:0 14px 34px rgba(11,27,58,.07);transition:transform .35s ease,box-shadow .35s ease;display:flex;flex-direction:column;align-items:center}
+.team-card:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(11,27,58,.13)}
+.team-ava{width:86px;height:86px;border-radius:50%;background:#0B1B3A;color:#C9A227;font-weight:800;font-size:1.45rem;display:flex;align-items:center;justify-content:center;box-shadow:7px 7px 0 rgba(201,162,39,.55);margin-bottom:20px;letter-spacing:.02em}
+.team-card h3{margin:0 0 6px;color:#0B1B3A;font-size:1.3rem}
+.team-role{color:#b8912a;font-weight:700;font-size:1rem;margin-bottom:4px}
+.team-dept{color:#7a8194;font-size:.95rem;margin-bottom:16px}
+.team-line{color:#5b6376;font-style:italic;line-height:1.55;margin:0 0 22px}
+.team-pill{margin-top:auto;display:inline-flex;align-items:center;gap:7px;background:#eef1f8;color:#0B1B3A;font-weight:600;font-size:.9rem;border-radius:999px;padding:9px 18px}
+@media(max-width:980px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.team-grid{grid-template-columns:1fr}}
 </style>
 </body>
 </html>
