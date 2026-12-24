@@ -109,7 +109,7 @@ footer small{display:block;margin-top:34px;border-top:1px solid #2A3D66;padding-
 .orb-node{position:absolute;left:0;top:0;width:150px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);padding:14px 10px;box-shadow:0 6px 18px rgba(11,27,58,.12);will-change:transform}
 .orb-node i{width:40px;height:40px;color:var(--gold);display:block}
 .orb-node span{font-weight:600;color:var(--navy);line-height:1.25}
-@media(max-width:800px){.orbit{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}.orbit:before,.orb-hub,.orb-lines{display:none}.orb-node{position:static!important;transform:none!important;opacity:1!important;width:auto}}
+@media(max-width:800px){.orbit{height:500px}.orb-hub{width:128px;height:128px;font-size:1rem}.orb-node{width:118px;padding:10px 8px}.orb-node i{width:30px;height:30px}.orb-node span{font-size:.82rem}}@media(max-width:480px){.orbit{height:440px}.orb-hub{width:104px;height:104px;font-size:.85rem}.orb-node{width:96px;padding:8px 6px}.orb-node i{width:26px;height:26px}.orb-node span{font-size:.76rem}}
 #topbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:99999;opacity:0;transition:opacity .3s}
 #app{transition:opacity .25s ease}
 .badgewrap{display:flex;align-items:center;gap:22px;margin:36px auto 14px;max-width:460px}
@@ -1009,6 +1009,48 @@ new MutationObserver(function(){ init(document); }).observe(document.getElementB
 .bidcta-mail svg{color:#C9A227;flex:none}
 .bidcta-mail:hover{transform:translateY(-3px);box-shadow:0 20px 38px rgba(11,27,58,.32)}
 @media(max-width:560px){.bidcta-mail{font-size:.95rem;padding:15px 20px;word-break:break-all}}
+</style>
+<style id="gpg-responsive-css">
+/* ===== Mobile & tablet fixes (Ali, 2026-12-24) — desktop untouched ===== */
+html,body{overflow-x:clip}
+@media(max-width:900px){
+  header .logo img,header a img{height:44px!important}
+  .logo b{font-size:1.2rem}
+  header .wrap{gap:10px 16px;padding-top:12px;padding-bottom:12px}
+  nav{gap:16px}
+  nav a{font-size:.98rem}
+  nav .btn{padding:10px 20px;font-size:.95rem;margin:0}
+  .dd-panel{min-width:200px;max-width:80vw}
+}
+@media(max-width:640px){
+  header .wrap{justify-content:center;text-align:center}
+  header .logo img,header a img{height:40px!important}
+  .logo b{font-size:1.08rem}
+  nav{justify-content:center;gap:8px 16px}
+  nav a{font-size:.95rem}
+  nav .btn{padding:9px 18px;font-size:.92rem}
+  .wrap{padding-left:18px;padding-right:18px}
+  section{padding:56px 0}
+  .hero{padding:72px 0 64px}
+  .hero h1,h1{font-size:clamp(2.35rem,11.5vw,3rem)}
+  .btn{padding:14px 28px;font-size:1rem}
+  .brand-logo{height:196px!important}
+  .brand-logo>img,.brand-logo img.mkt-logo-img{max-height:190px!important}
+  .brand-logo .mkt-logo-img{height:190px}
+  .brand-logo .ge-mark-crop{height:190px}
+  .ge-core-name{font-size:1.05rem}
+  .bidcta-card{padding:42px 20px 38px}
+  .align-stat{padding:22px}
+}
+@media(max-width:760px){
+  .ge-node{font-size:.6rem;padding:6px 9px;max-width:106px;white-space:normal;text-align:center;line-height:1.25}
+  .ge-ring{width:min(320px,84vw);height:min(320px,84vw);margin:calc(min(320px,84vw)/-2) 0 0 calc(min(320px,84vw)/-2)}
+  .ge-ring.r2{width:min(230px,60vw);height:min(230px,60vw);margin:calc(min(230px,60vw)/-2) 0 0 calc(min(230px,60vw)/-2)}
+}
+@media(max-width:480px){
+  .ge-core,.ge-core.mkt{width:140px;height:140px}
+  .stat b{font-size:2.7rem}
+}
 </style>
 </body>
 </html>
