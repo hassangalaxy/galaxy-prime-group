@@ -247,6 +247,19 @@ header{box-shadow:0 4px 24px rgba(11,27,58,.25)}
 .soc-btn{width:58px;height:58px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .soc-btn:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 16px 32px rgba(0,0,0,.45)}
 </style>
+<style id="gpg-brand-mobile-css">
+/* Mobile: brand cards left-logo right-text like laptop (Ali, 2026-12-26) */
+@media(max-width:760px){
+.brand-card,.brand-card.wide{flex-direction:row!important;align-items:center!important;gap:16px!important;padding:22px 18px!important}
+.brand-card .brand-logo,.brand-card.wide .brand-logo{width:36%!important;flex:none!important;height:auto!important;min-height:110px}
+.brand-card .brand-logo img,.brand-card .brand-logo>img{max-height:130px!important;max-width:100%!important}
+.brand-card .brand-logo .mark-gpg{height:120px!important;width:100%}
+.brand-card .brand-logo .mkt-logo-img,.brand-card .brand-logo .ge-mark-crop{height:120px!important;width:100%!important}
+.brand-card .brand-txt{flex:1;min-width:0}
+.brand-card h3{font-size:1.25rem!important}
+.brand-card p{font-size:.92rem!important;line-height:1.5}
+}
+</style>
 </head>
 <script>
 window.addEventListener('load',function(){
