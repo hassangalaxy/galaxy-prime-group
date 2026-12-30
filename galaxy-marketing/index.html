@@ -315,6 +315,7 @@ html body .team-card .team-pill{font-size:.58rem!important;padding:3px 7px!impor
 .orb-node span{color:#0B1B3A!important}
 .orb-node i{color:#C9A227!important}
 .ge-node{box-shadow:0 14px 30px rgba(11,27,58,.25)!important;z-index:8!important}
+@media(min-width:761px){.ge-orbit{height:800px!important}.ge-node{font-size:.8rem!important;padding:8px 14px!important}}
 .ge-core{box-shadow:0 24px 50px rgba(11,27,58,.35)!important}
 </style>
 </head>
@@ -1200,14 +1201,14 @@ body .cards .card p{font-size:.76rem!important;line-height:1.45!important}
       var core=o.querySelector(".ge-core"), nodes=[].slice.call(o.querySelectorAll(".ge-node"));
       if(!core||!nodes.length) return;
       var W=o.clientWidth,H=o.clientHeight;
-      var cx=W/2, cy=H*0.39;
+      var cx=W/2, cy=H*0.42;
       var items=nodes.map(function(n){
         var x=n.offsetLeft+n.offsetWidth/2, y=n.offsetTop+n.offsetHeight/2;
         return {n:n, a:Math.atan2(y-cy,x-cx), rx:Math.abs(x-cx), ry:Math.abs(y-cy),
                 ex:(x-cx), ey:(y-cy)};
       });
       /* ellipse radii from extremes */
-      var RX=Math.min(W*0.40,255);
+      var RX=Math.min(W*0.42,300);
       var RY=RX;
       items.forEach(function(i){ i.a=Math.atan2(i.ey/RY, i.ex/RX); });items.slice().sort(function(x,y){return x.a-y.a}).forEach(function(i,idx){ i.a=-Math.PI/2+idx*2*Math.PI/items.length; });
       var paused=false;
