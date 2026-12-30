@@ -1207,8 +1207,8 @@ body .cards .card p{font-size:.76rem!important;line-height:1.45!important}
                 ex:(x-cx), ey:(y-cy)};
       });
       /* ellipse radii from extremes */
-      var RX=Math.min(Math.max.apply(null,items.map(function(i){return Math.abs(i.ex)}))||W*.38, W*.40);
-      var RY=Math.min(Math.max.apply(null,items.map(function(i){return Math.abs(i.ey)}))||H*.32, H*.30);
+      var RX=Math.min(W*0.40,255);
+      var RY=RX;
       items.forEach(function(i){ i.a=Math.atan2(i.ey/RY, i.ex/RX); });
       var paused=false;
       nodes.forEach(function(n){
