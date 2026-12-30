@@ -1210,7 +1210,7 @@ body .cards .card p{font-size:.76rem!important;line-height:1.45!important}
       /* ellipse radii from extremes */
       var RX=Math.min(W*0.40,255);
       var RY=RX;
-      items.forEach(function(i){ i.a=Math.atan2(i.ey/RY, i.ex/RX); });
+      items.forEach(function(i){ i.a=Math.atan2(i.ey/RY, i.ex/RX); });items.slice().sort(function(x,y){return x.a-y.a}).forEach(function(i,idx){ i.a=-Math.PI/2+idx*2*Math.PI/items.length; });
       var paused=false;
       nodes.forEach(function(n){
         n.addEventListener("mouseenter",function(){paused=true});
