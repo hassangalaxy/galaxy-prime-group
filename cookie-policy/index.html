@@ -1192,5 +1192,49 @@ body .cards .card h3{font-size:.92rem!important}
 body .cards .card p{font-size:.76rem!important;line-height:1.45!important}
 }
 </style>
+<script id="gpg-ge-rotate">
+/* Slow circular motion for Estimating/Marketing orbit points (Ali, 2026-12-30) */
+(function(){
+  function init(){
+    document.querySelectorAll(".ge-orbit").forEach(function(o){
+      if(o.dataset.rot) return; o.dataset.rot="1";
+      var core=o.querySelector(".ge-core"), nodes=[].slice.call(o.querySelectorAll(".ge-node"));
+      if(!core||!nodes.length) return;
+      var W=o.clientWidth,H=o.clientHeight;
+      var cx=core.offsetLeft+core.offsetWidth/2, cy=core.offsetTop+core.offsetHeight/2;
+      var items=nodes.map(function(n){
+        var x=n.offsetLeft+n.offsetWidth/2, y=n.offsetTop+n.offsetHeight/2;
+        return {n:n, a:Math.atan2(y-cy,x-cx), rx:Math.abs(x-cx), ry:Math.abs(y-cy),
+                ex:(x-cx), ey:(y-cy)};
+      });
+      /* ellipse radii from extremes */
+      var RX=Math.max.apply(null,items.map(function(i){return Math.abs(i.ex)}))||W*.38;
+      var RY=Math.max.apply(null,items.map(function(i){return Math.abs(i.ey)}))||H*.32;
+      items.forEach(function(i){ i.a=Math.atan2(i.ey/RY, i.ex/RX); });
+      var paused=false;
+      nodes.forEach(function(n){
+        n.addEventListener("mouseenter",function(){paused=true});
+        n.addEventListener("mouseleave",function(){paused=false});
+        n.addEventListener("touchstart",function(){paused=true},{passive:true});
+      });
+      var t0=performance.now(), offset=0, last=t0;
+      function frame(now){
+        if(!document.body.contains(o)) return;
+        var dt=now-last; last=now;
+        if(!paused) offset += dt*0.00007; /* full circle ~90 seconds, slow slow */
+        items.forEach(function(i){
+          var a=i.a+offset;
+          i.n.style.left=(cx+RX*Math.cos(a))+"px";
+          i.n.style.top=(cy+RY*Math.sin(a))+"px";
+        });
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+  window.addEventListener("load",function(){ setTimeout(init,600); });
+  setInterval(init,2000);
+})();
+</script>
 </body>
 </html>
