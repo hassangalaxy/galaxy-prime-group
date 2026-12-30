@@ -314,7 +314,7 @@ html body .team-card .team-pill{font-size:.58rem!important;padding:3px 7px!impor
 .orb-node{border-radius:16px!important;background:linear-gradient(160deg,#ffffff,#eef2fa)!important;box-shadow:0 18px 38px rgba(11,27,58,.28),inset 0 1px 0 #fff!important;will-change:transform}
 .orb-node span{color:#0B1B3A!important}
 .orb-node i{color:#C9A227!important}
-.ge-node{box-shadow:0 14px 30px rgba(11,27,58,.25)!important}
+.ge-node{box-shadow:0 14px 30px rgba(11,27,58,.25)!important;z-index:8!important}
 .ge-core{box-shadow:0 24px 50px rgba(11,27,58,.35)!important}
 </style>
 </head>
@@ -1202,15 +1202,15 @@ body .cards .card p{font-size:.76rem!important;line-height:1.45!important}
       var core=o.querySelector(".ge-core"), nodes=[].slice.call(o.querySelectorAll(".ge-node"));
       if(!core||!nodes.length) return;
       var W=o.clientWidth,H=o.clientHeight;
-      var cx=core.offsetLeft+core.offsetWidth/2, cy=core.offsetTop+core.offsetHeight/2;
+      var cx=W/2, cy=H*0.39;
       var items=nodes.map(function(n){
         var x=n.offsetLeft+n.offsetWidth/2, y=n.offsetTop+n.offsetHeight/2;
         return {n:n, a:Math.atan2(y-cy,x-cx), rx:Math.abs(x-cx), ry:Math.abs(y-cy),
                 ex:(x-cx), ey:(y-cy)};
       });
       /* ellipse radii from extremes */
-      var RX=Math.max.apply(null,items.map(function(i){return Math.abs(i.ex)}))||W*.38;
-      var RY=Math.max.apply(null,items.map(function(i){return Math.abs(i.ey)}))||H*.32;
+      var RX=Math.min(Math.max.apply(null,items.map(function(i){return Math.abs(i.ex)}))||W*.38, W*.40);
+      var RY=Math.min(Math.max.apply(null,items.map(function(i){return Math.abs(i.ey)}))||H*.32, H*.30);
       items.forEach(function(i){ i.a=Math.atan2(i.ey/RY, i.ex/RX); });
       var paused=false;
       nodes.forEach(function(n){
@@ -1222,7 +1222,7 @@ body .cards .card p{font-size:.76rem!important;line-height:1.45!important}
       function frame(now){
         if(!document.body.contains(o)) return;
         var dt=now-last; last=now;
-        if(!paused) offset += dt*0.00007; /* full circle ~90 seconds, slow slow */
+        if(!paused) offset += dt*0.00004; /* full circle ~90 seconds, slow slow */
         items.forEach(function(i){
           var a=i.a+offset;
           i.n.style.left=(cx+RX*Math.cos(a))+"px";
